@@ -832,64 +832,68 @@ footer span {
         position: fixed;
         top: 0;
         right: -100%;
-        width: 240px;
+        width: 260px;
         height: 100vh;
-        background: var(--card);
+        background: rgba(20, 20, 20, 0.9);
+        backdrop-filter: blur(15px);
         flex-direction: column;
         justify-content: center;
-        align-items: center;
-        gap: 25px;
-        transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        box-shadow: -15px 0 35px rgba(0,0,0,0.8);
-        z-index: 1000;
-        padding: 40px;
-        border-left: 1px solid var(--orange-border);
+        align-items: flex-start; /* Left align for cleaner look */
+        gap: 0;
+        transition: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: -20px 0 40px rgba(0,0,0,0.8);
+        z-index: 2000;
+        padding: 0;
+        border-left: 1px solid rgba(255, 106, 0, 0.2);
     }
 
     .nav-links.active {
         right: 0;
     }
 
-    .hero {
-        padding-top: 60px; /* Reduced to pull content up */
-        min-height: 80vh;
+    .nav-links a, .nav-links button {
+        width: 100%;
+        padding: 20px 40px;
+        font-size: 1rem;
+        text-align: left;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        letter-spacing: 2px;
+        transition: 0.3s;
     }
 
-    .hero h1 { font-size: 2.2rem; margin: 10px 0; letter-spacing: 0; }
-    .hero p { font-size: 0.85rem; max-width: 85%; margin: 0 auto 20px; line-height: 1.4; }
+    .nav-links a:hover, .nav-links button:hover {
+        background: var(--orange-dim);
+        color: var(--orange);
+        padding-left: 50px;
+    }
+
+    .nav-links .login-btn {
+        margin-top: 20px;
+        border: none;
+        background: linear-gradient(to right, transparent, var(--orange-dim));
+        color: var(--orange);
+    }
+
+    .hero {
+        padding-top: 40px;
+        min-height: 70vh;
+    }
+
+    .hero h1 { font-size: 2rem; margin: 10px 0; }
+    .hero p { font-size: 0.8rem; max-width: 85%; margin: 0 auto 15px; }
     
     .filter-container { 
-        gap: 8px; 
+        gap: 6px; 
         padding: 10px 0;
-        overflow-x: auto;
-        justify-content: flex-start;
-        -webkit-overflow-scrolling: touch;
         margin: 0 -20px;
         padding-left: 20px;
     }
     
-    .filter-btn { 
-        padding: 6px 14px; 
-        font-size: 0.75rem; 
-        flex-shrink: 0;
-        border-radius: 8px;
-    }
-
-    .directory-controls { 
-        flex-direction: column; 
-        width: 100%;
-        gap: 12px;
-    }
-    
-    .search-box, #sort-artists {
-        width: 100%;
-        max-width: 100%;
-    }
+    .filter-btn { padding: 5px 12px; font-size: 0.7rem; }
 
     .modal-content { 
         width: 95%; 
-        max-height: 80vh;
-        border-radius: 20px 20px 0 0;
+        max-height: 85vh;
     }
 }
 
