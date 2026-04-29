@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtistVault | Premium Creative Talent Directory</title>
+    <meta name="description" content="Connect with elite photographers, musicians, visual artists, and filmmakers in our curated professional directory. Discover world-class creative talent.">
+    <meta name="keywords" content="artist directory, creative talent, hire photographers, musicians portfolio, visual artist directory">
+    <meta property="og:title" content="ArtistVault | Premium Creative Talent Directory">
+    <meta property="og:description" content="Discover and connect with top-tier creative talent in our exclusive Artist Directory.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Artist<span>Vault</span></div>
+        <div class="menu-toggle" id="mobile-menu-btn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="nav-links" id="nav-links">
+            <a href="#about">About</a>
+            <a href="#directory">Directory</a>
+            <a href="#contact">Contact</a>
+            <button class="nav-btn" id="add-artist-nav" onclick="openAddArtistForm()" style="display: none;">Add</button>
+            <button class="login-btn" id="login-btn-nav" onclick="openLoginForm()">Login</button>
+            <div class="profile-icon" id="user-profile-icon" title="Admin Profile">
+                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=100" alt="Admin">
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <span class="badge">The Creative Hub</span>
+        <h1>ARTIST <span>DIRECTORY</span></h1>
+        <p>A premium platform connecting visionary brands with world-class artistic talent across every discipline.</p>
+        <div class="hero-btns" style="margin-top: 2rem; display: flex; gap: 15px;">
+            <a href="#directory" class="view-btn" style="width: auto; padding: 15px 30px;">Explore Talents</a>
+            <button class="nav-btn" id="add-artist-hero" onclick="openAddArtistForm()" style="padding: 15px 30px; background: transparent; border: 1px solid var(--orange); color: var(--orange); display: none;">Add</button>
+        </div>
+    </header>
+
+    <section id="about" class="section-padding">
+        <div class="about-grid">
+            <div class="about-content">
+                <span class="badge" style="margin-bottom: 0.5rem;">The Vision</span>
+                <h2>What is an Artist Directory?</h2>
+                <p>An Artist Directory is a curated digital database that serves as a bridge between creators and collaborators. It's more than just a list; it's a dynamic ecosystem where portfolios, professional credentials, and contact details are synthesized into a single, accessible interface.</p>
+                <p>Whether you're a filmmaker looking for a visionary dancer or a brand seeking a bespoke fashion designer, our directory simplifies the discovery process, ensuring quality and transparency at every step of the creative journey.</p>
+            </div>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <div>
+                        <strong>Verified Profiles</strong>
+                        <p style="font-size: 0.85rem;">Every artist undergoes a rigorous vetting process.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✦</div>
+                    <div>
+                        <strong>Multi-Discipline</strong>
+                        <p style="font-size: 0.85rem;">From visual arts to performance dance.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✉</div>
+                    <div>
+                        <strong>Direct Contact</strong>
+                        <p style="font-size: 0.85rem;">No middlemen. Contact artists directly via secure channels.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">$</div>
+                    <div>
+                        <strong>Transparent Pricing</strong>
+                        <p style="font-size: 0.85rem;">Clear payment rates for informed decision making.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🖼</div>
+                    <div>
+                        <strong>Rich Portfolios</strong>
+                        <p style="font-size: 0.85rem;">High-definition galleries showcasing the best work.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="directory" class="section-padding" style="background: rgba(255,255,255,0.01);">
+        <div class="directory-header">
+            <span class="badge">Discover</span>
+            <h2>Our Professionals</h2>
+        </div>
+
+        <div class="filter-container" id="filter-btns">
+            <button class="filter-btn active" data-role="All">All Artists</button>
+            <button class="filter-btn" data-role="Photographer">Photographer</button>
+            <button class="filter-btn" data-role="Musician">Musician</button>
+            <button class="filter-btn" data-role="Visual Artist">Visual Artist</button>
+            <button class="filter-btn" data-role="Filmmaker">Filmmaker</button>
+            <button class="filter-btn" data-role="Fashion Designer">Fashion Designer</button>
+            <button class="filter-btn" data-role="Dancer">Dancer</button>
+        </div>
+
+        <div class="directory-controls" style="display: flex; justify-content: center; gap: 20px; margin-bottom: 30px; flex-wrap: wrap;">
+            <div class="search-box" style="position: relative; max-width: 400px; width: 100%;">
+                <input type="text" id="artist-search" placeholder="Search by name or specialty..." style="width: 100%; padding: 12px 20px; padding-left: 45px; background: var(--card); border: 1px solid var(--divider); border-radius: 50px; color: white;">
+                <span style="position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--muted);">🔍</span>
+            </div>
+            <select id="sort-artists" style="padding: 10px 20px; background: var(--card); border: 1px solid var(--divider); border-radius: 50px; color: white; cursor: pointer;">
+                <option value="newest">Newest First</option>
+                <option value="name">Name (A-Z)</option>
+                <option value="experience">Experience (High to Low)</option>
+                <option value="age">Age (Youngest First)</option>
+            </select>
+        </div>
+
+        <div class="artist-count" id="artist-count">Showing 8 Artists</div>
+
+        <div class="artist-grid" id="artist-grid">
+            <!-- Cards will be generated here -->
+        </div>
+    </section>
+
+    <!-- Back to Top -->
+    <button id="back-to-top" class="back-to-top" title="Back to Top">↑</button>
+
+    <footer id="contact">
+        <p>&copy; 2024 <span>ArtistVault</span>. All rights reserved. Premium Directory for Creators.</p>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal-overlay">
+        <button class="close-modal" id="close-modal">&times;</button>
+        <div class="modal-content" id="modal-content">
+            <!-- Modal Content will be generated here -->
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <div class="notification-icon">✓</div>
+        <div class="notification-text" id="notification-text">Action completed successfully.</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
